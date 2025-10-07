@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MirAclaW chocOW - Premium Chocolate Experience</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4a2c2a;
+            --secondary-color: #d4a76a;
+            --accent-color: #7b3f00;
+            --light-color: #f8f1e5;
+            --dark-color: #2e1a19;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background-color: var(--light-color);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--secondary-color) !important;
+            font-weight: 700;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--secondary-color) !important;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1493925410384-533f64541cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0;
+            text-align: center;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: var(--secondary-color);
+        }
+        
+        .center-title .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .bg-light-custom {
+            background-color: #fcf8f3;
+        }
+        
+        .chocolate-card {
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-bottom: 30px;
+            border: none;
+        }
+        
+        .chocolate-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .chocolate-card img {
+            transition: transform 0.5s ease;
+        }
+        
+        .chocolate-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: translateY(-3px);
+        }
+        
+        .process-step {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 10px;
+            background-color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .process-step:hover {
+            transform: translateY(-10px);
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            margin: 15px;
+        }
+        
+        .testimonial-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+        
+        .rating {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+        
+        .cta-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1575377427642-087cf684f29d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-title {
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            margin-top: 40px;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 100px 0;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+            
+            .testimonial-card {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">MirAclaW chocOW</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#process">Process</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section" id="home">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="display-3 fw-bold mb-4">Indulge in Premium Chocolate Excellence</h1>
+                    <p class="lead mb-4">Discover the rich flavors and exquisite craftsmanship of our artisanal chocolates, made with the finest ingredients from sustainable sources.</p>
+                    <a href="#products" class="btn btn-primary-custom btn-lg">Explore Our Chocolates</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="section-title">Our Chocolate Story</h2>
+                    <p>Since 1985, ChocoDelight has been crafting premium chocolates using traditional methods combined with innovative flavors. Our journey began in a small Swiss village where master chocolatier Henri Dubois started creating unique chocolate recipes that quickly gained popularity.</p>
+                    <p>Today, we continue Henri's legacy by sourcing the finest cocoa beans from ethical and sustainable farms across South America and West Africa. Our beans are carefully selected for their superior quality and distinct flavor profiles.</p>
+                    <p>Each chocolate piece is still handmade in small batches to ensure consistency and quality. We take pride in our attention to detail, from bean to bar, creating an exceptional chocolate experience for our customers.</p>
+                    <p>Our commitment to sustainability extends beyond sourcing. We've implemented eco-friendly packaging and reduced our carbon footprint by 45% over the past five years, ensuring that our indulgence doesn't come at the expense of our planet.</p>
+                </div>
+                <div class="col-lg-6">
+                   <img src="https://images.pexels.com/photos/6578897/pexels-photo-6578897.jpeg" alt="Chocolate making process" class="img-fluid rounded shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="section-padding bg-light-custom" id="products">
+        <div class="container">
+            <div class="row text-center center-title">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="section-title">Our Chocolate Collection</h2>
+                    <p class="lead">Discover our range of exquisite chocolates, each with its own unique character and flavor profile.</p>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-4">
+                    <div class="card chocolate-card">
+                        <img src="https://images.unsplash.com/photo-1575377427642-087cf684f29d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80" class="card-img-top" alt="Dark Chocolate">
+                        <div class="card-body">
+                            <h3 class="card-title">Dark Elegance</h3>
+                            <p class="card-text">Rich 70% dark chocolate with notes of red berries and a smooth finish. Perfect for true chocolate connoisseurs.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0">$120.95</span>
+                                <a href="#" class="btn btn-primary-custom">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card chocolate-card">
+                        <img src="https://plus.unsplash.com/premium_photo-1667031518595-9cb4b0d504ef?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3Dcard"img-top alt="Milk Chocolate">
+                        <div class="card-body">
+                            <h3 class="card-title">Creamy Milk</h3>
+                            <p class="card-text">Silky smooth milk chocolate with hints of caramel and vanilla. A classic choice that never disappoints.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0">$240.95</span>
+                                <a href="#" class="btn btn-primary-custom">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card chocolate-card" class="card-img-top" alt="White Chocolate">
+                        <img src="https://images.pexels.com/photos/16694397/pexels-photo-16694397.jpeg">
+                        <div class="card-body">
+                            <h3 class="card-title">White Dream</h3>
+                            <p class="card-text">Creamy white chocolate with crispy caramel pieces and a touch of sea salt. A delightful contrast of flavors.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0">$350.95</span>
+                                <a href="#" class="btn btn-primary-custom">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card chocolate-card">
+                        <img src="https://images.pexels.com/photos/6605205/pexels-photo-6605205.jpeg" class="card-img-top" alt="Hazelnut Chocolate">
+                        <div class="card-body">
+                            <h3 class="card-title">Hazelnut Crunch</h3>
+                            <p class="card-text">Premium milk chocolate filled with roasted hazelnuts for a satisfying crunch in every bite.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0">$130.95</span>
+                                <a href="#" class="btn btn-primary-custom">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card chocolate-card">
+                        <img src="https://images.pexels.com/photos/4099128/pexels-photo-4099128.jpeg" class="card-img-top" alt="Fruit Chocolate">
+                        <div class="card-body">
+                            <h3 class="card-title">Berry Fusion</h3>
+                            <p class="card-text">Dark chocolate infused with freeze-dried raspberries and blueberries for a fruity explosion.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0">$145.95</span>
+                                <a href="#" class="btn btn-primary-custom">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card chocolate-card">
+                        <img src="https://images.pexels.com/photos/32257318/pexels-photo-32257318.jpeg" class="card-img-top" alt="Assorted Chocolates">
+                        <div class="card-body">
+                            <h3 class="card-title">Deluxe Assortment</h3>
+                            <p class="card-text">A carefully curated selection of our finest chocolates, perfect for gifting or personal indulgence.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 mb-0">$240.95</span>
+                                <a href="#" class="btn btn-primary-custom">Add to Cart</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section-padding" id="process">
+        <div class="container">
+            <div class="row text-center center-title">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="section-title">Our Artisanal Process</h2>
+                    <p class="lead">Discover the careful craftsmanship that goes into every piece of our chocolate.</p>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-4 mb-4">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <h3>Sourcing</h3>
+                        <p>We directly source premium cocoa beans from sustainable farms in Ecuador, Ghana, and Venezuela, ensuring fair trade practices.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <h3>Fermenting & Drying</h3>
+                        <p>Our beans are carefully fermented for 5-7 days and sun-dried to develop their complex flavor profiles.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <h3>Roasting</h3>
+                        <p>We roast our beans at precise temperatures to bring out their unique characteristics without bitterness.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <h3>Winnowing</h3>
+                        <p>The roasted beans are cracked and separated from their husks, leaving only the valuable cocoa nibs.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <h3>Grinding</h3>
+                        <p>Cocoa nibs are ground into a smooth liquid called chocolate liquor, which forms the base of all our chocolates.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="process-step">
+                        <div class="step-number">6</div>
+                        <h3>Tempering & Molding</h3>
+                        <p>Our chocolates are carefully tempered to achieve the perfect shine and snap, then hand-poured into molds.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding bg-light-custom" id="testimonials">
+        <div class="container">
+            <div class="row text-center center-title">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <p class="lead">Don't just take our word for it - hear from our satisfied chocolate lovers!</p>
+                </div>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-lg-6">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="malathi.jpg" alt="Customer" class="testimonial-img">
+                            <div>
+                                <h4 class="mb-0">Malathi</h4>
+                                <p class="text-muted mb-0">Chocolate Enthusiast</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-0">"I've tried chocolates from all over the world, but nothing compares to ChocoDelight. Their dark chocolate with sea salt is absolute perfection - the balance of flavors is incredible."</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="anushiya.jpg" alt="Customer" class="testimonial-img">
+                            <div>
+                                <h4 class="mb-0">Anushiya devi</h4>
+                                <p class="text-muted mb-0">Food Blogger</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-0">"As a food blogger, I'm always looking for exceptional products to feature. ChocoDelight's commitment to quality and sustainability is impressive, and their chocolates are simply divine."</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mt-4">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="babisha.jpg" alt="Customer" class="testimonial-img">
+                            <div>
+                                <h4 class="mb-0">Babisha</h4>
+                                <p class="text-muted mb-0">Pastry Chef</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="mb-0">"I use ChocoDelight chocolates exclusively in my pastry shop. The consistency and quality are unmatched, and my customers always notice the difference."</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 mt-4">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="ajitha.jpg" alt="Customer" class="testimonial-img">
+                            <div>
+                                <h4 class="mb-0">Aji</h4>
+                                <p class="text-muted mb-0">Chocolate Connoisseur</p>
+                            </div>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="mb-0">"The complexity of flavors in ChocoDelight's single-origin bars is remarkable. You can truly taste the terroir of each region, which makes for an exceptional tasting experience."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">Ready to Experience Premium Chocolate?</h2>
+                    <p class="lead mb-5">Join our chocolate club and get 15% off your first order, plus exclusive access to new flavors and limited editions.</p>
+                    <form class="row g-3 justify-content-center">
+                        <div class="col-md-8">
+                            <input type="email" class="form-control form-control-lg" placeholder="Enter your email">
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" class="btn btn-primary-custom btn-lg w-100">Subscribe Now</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h3 class="footer-title">ChocoDelight</h3>
+                    <p>Creating exceptional chocolate experiences since 1985. Crafted with passion, delivered with love.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4 mb-4">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#about">About Us</a>
+                        <a href="#products">Products</a>
+                        <a href="#process">Our Process</a>
+                        <a href="#testimonials">Testimonials</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt me-2"></i>2/325, Keel amman kovil street, Chithambarapuram</p>
+                        <p><i class="fas fa-phone me-2"></i> +91 8428384585</p>
+                        <p><i class="fas fa-envelope me-2"></i> _.meow._.miraclaw._</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-4 mb-4">
+                    <h4 class="footer-title">Store Hours</h4>
+                    <div class="footer-links">
+                        <p>Monday-Friday: 9am - 6pm</p>
+                        <p>Saturday: 10am - 4pm</p>
+                        <p>Sunday: Closed</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center copyright">
+                <p>&copy; 2025 MirAclaW chocOW. All rights reserved.</p>
+            </div>
+        </div>
+        <div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- Bootstrap JS and Popper.js -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Back to top button
+        const backToTopButton = document.getElementById("backToTop");
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        // Navbar background change on scroll
+        const navbar = document.querySelector('.navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 50) {
+                navbar.style.padding = '10px 0';
+                navbar.style.backgroundColor = 'var(--primary-color)';
+            } else {
+                navbar.style.padding = '15px 0';
+                navbar.style.backgroundColor = 'var(--primary-color)';
+            }
+        });
+    </script>
+</body>
+</html>
